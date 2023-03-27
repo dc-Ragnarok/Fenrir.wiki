@@ -1,4 +1,4 @@
- - [**Introduction**](https://github.com/dc-Ragnarok/Fenrir/wiki/Introduction)
+ - [**Home**](https://github.com/dc-Ragnarok/Fenrir/wiki)
 
  - [**Listening to events**](https://github.com/dc-Ragnarok/Fenrir/wiki/Listening-to-events)
 
