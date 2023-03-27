@@ -1,3 +1,15 @@
+Below you can see all available events in Fenrir.
+
+To listen to a specific event, you can use the following:
+```php
+use Exan\Fenrir\Constants\Events;
+use Exan\Fenrir\Websocket\Events\Ready;
+
+$discord->gateway->events->on(Events::ready, function (Ready $ready) {
+    // ..
+});
+```
+
 ### Ready
 Fired when the connection to Discord's gateway is initialized
 ```php
@@ -14,8 +26,8 @@ Events::APPLICATION_COMMAND_PERMISSIONS_UPDATE => \Exan\Fenrir\Websocket\Events\
 Events::AUTO_MODERATION_RULE_CREATE => \Exan\Fenrir\Websocket\Events\AutoModerationRuleCreate::class
 ```
 
-###
-```php Auto moderation rule update
+### Auto moderation rule update
+```php
 Events::AUTO_MODERATION_RULE_UPDATE => \Exan\Fenrir\Websocket\Events\AutoModerationRuleUpdate::class
 ```
 
@@ -292,4 +304,10 @@ Events::VOICE_SERVER_UPDATE => \Exan\Fenrir\Websocket\Events\VoiceServerUpdate::
 ### Webhooks update
 ```php
 Events::WEBHOOKS_UPDATE => \Exan\Fenrir\Websocket\Events\WebhooksUpdate::class
+```
+
+### Raw
+Every incoming event in a barebones manner. Only when explicitly enabled
+```php
+Events::RAW => \Exan\Fenrir\Websocket\Objects\Payload::class
 ```
