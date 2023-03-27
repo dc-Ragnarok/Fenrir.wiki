@@ -1,5 +1,7 @@
 Fenrir, a standalone PHP library for interacting with both Discord's Gateway and REST API. This library gives you low-level control over the interaction with Discord, allowing for complete customization of your bot or application.
 
+Version 0.5.6
+
 Basic ping-pong bot example:
 ```php
 use Exan\Fenrir\Bitwise\Bitwise;
