@@ -311,3 +311,14 @@ Every incoming event in a barebones manner. Only when explicitly enabled
 ```php
 Events::RAW => \Exan\Fenrir\Websocket\Objects\Payload::class
 ```
+
+To enable raw events, pass `raw: true` in the initialization of the gateway connection
+```php
+$discord = (new Discord(
+    'TOKEN',
+    $logger
+))->withGateway(
+    $intents,
+    raw: true
+)->withRest();
+```
