@@ -1,7 +1,36 @@
-Introducing Fenrir, a standalone PHP library for interacting with both Discord's Gateway and REST API. This library provides you low-level control over the interaction with Discord, allowing for complete customization of your bot or application.
+Fenrir, a standalone PHP library for interacting with both Discord's Gateway and REST API. This library gives you low-level control over the interaction with Discord, allowing for complete customization of your bot or application.
 
-With this library, you can easily connect to Discord's Gateway and handle real-time events, such as messages, reactions, and member updates. The library also provides access to Discord's REST API, allowing you to perform actions such as sending messages, managing channels, and fetching user data.
+Basic ping-pong bot example:
+```php
+use Exan\Fenrir\Bitwise\Bitwise;
+use Exan\Fenrir\Constants\Events;
+use Exan\Fenrir\Discord;
+use Exan\Fenrir\Enums\Gateway\Intents;
+use Exan\Fenrir\Rest\Helpers\Channel\MessageBuilder;
+use Exan\Fenrir\Websocket\Events\MessageCreate;
 
-This library is designed to be flexible and customizable, with developers able to control everything manually if desired. The library includes comprehensive documentation and examples to help you get started quickly.
+require './vendor/autoload.php';
 
-Whether you are building a simple bot or a complex application, this library provides the tools you need to create a powerful and customized Discord experience for your users.
+$discord = new Discord('TOKEN');
+
+$discord
+    ->withGateway(Bitwise::from(
+        Intents::GUILD_MESSAGES,
+        Intents::DIRECT_MESSAGES,
+        Intents::MESSAGE_CONTENT,
+    ))
+    ->withRest();
+
+$discord->gateway->events->on(Events::MESSAGE_CREATE, function (MessageCreate $message) use ($discord) {
+    if ($message->content === '!ping') {
+        $discord->rest->channel->createMessage(
+            $message->channel_id,
+            (new MessageBuilder())
+                ->setContent('pong!')
+        );
+    }
+});
+
+$discord->gateway->connect(); // Nothing after this line is executed
+
+```
