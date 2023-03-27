@@ -7,7 +7,7 @@ The constructor takes 5 parameters,
 
 1. `$eventEmitter`, this is the object which you'd like to filter events from. This would usually be `$discord->events`
 2. `$event`, the event you'd like to filter
-3. `$filter`, a `Closure` which serves as your filter
+3. `$filter`, a `Closure` which serves as your filter, should return a `bool` or `Promise<bool>`
 4. `$seconds`, the amount of seconds the filter should be active for (optional)
 5. `$maxItems`, the amount of events you'd like to be emitted by the filter, this counts the amount of items that pass `$filter`
 
