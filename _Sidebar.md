@@ -2,6 +2,6 @@
 - [**Listening to events**](https://github.com/dc-Ragnarok/Fenrir/wiki/Listening-to-events)
 - [**Logging**](https://github.com/dc-Ragnarok/Fenrir/wiki/Logging)
 - [**Intents**](https://github.com/dc-Ragnarok/Fenrir/wiki/Intents)
-- [**Intents**](https://github.com/dc-Ragnarok/Fenrir/wiki/Async-in-order)
+- [**Async in order**](https://github.com/dc-Ragnarok/Fenrir/wiki/Async-in-order)
 
 
