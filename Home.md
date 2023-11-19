@@ -2,7 +2,7 @@
     <img src="https://raw.githubusercontent.com/dc-Ragnarok/Fenrir/master/assets/logo.svg" height="150px">
 </p>
 
-Fenrir, a standalone PHP library for interacting with both Discord's Gateway and REST API. This library gives you reasonable control over the interaction with Discord, allowing for complete customization of your bot or application.
+Fenrir, a PHP library for interacting with both Discord's Gateway and REST API. This library gives you reasonable control over the interaction with Discord, allowing for complete customization of your bot or application.
 
 Basic ping-pong bot example:
 ```php
