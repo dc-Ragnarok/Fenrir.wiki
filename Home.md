@@ -35,5 +35,26 @@ $discord->gateway->events->on(Events::MESSAGE_CREATE, function (MessageCreate $m
     }
 });
 
-$discord->gateway->connect(); // Nothing after this line is executed
+$discord->gateway->open(); // Nothing after this line is executed
 ```
+
+## Rest, Gateway
+
+Discord's API consists of two main components, Gateway and Rest. Both can be used independently in Fenrir.
+
+Generally, it is recommended to initialize both. However, if you're operating in a HTTP webserver environment (Apache 2, nginx, etc), you should not use the Gateway. 
+
+### Rest
+
+Most actions you perform, responding to a command, sending a message, etc, make use of Discord's REST API. This uses regular ol' HTTP(s) and does not require a long-lived process.
+
+You can initialize rest using `$discord->withRest()`. This will make REST calls immediately available through `$discord->rest`.
+
+### Gateway
+
+For receiving realtime data and events from Discord, Gateway is used. This uses [websockets](https://en.wikipedia.org/wiki/WebSocket) and requires a long-lived process.
+
+You can initialize the gateway using `$discord->withGateway(...)`. This gets everything ready to connect but does not immediately start the connection.
+
+To actually open the websocket connection and start receiving events, call `$discord->gateway->open()`. **This function blocks further execution of your app. Any lines of code after this one will not be executed. You should register all your listeners before**
+
