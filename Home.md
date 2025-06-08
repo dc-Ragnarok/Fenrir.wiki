@@ -6,12 +6,12 @@ Fenrir, a PHP library for interacting with both Discord's Gateway and REST API. 
 
 Basic ping-pong bot example:
 ```php
-use Exan\Fenrir\Bitwise\Bitwise;
-use Exan\Fenrir\Constants\Events;
-use Exan\Fenrir\Discord;
-use Exan\Fenrir\Enums\Gateway\Intents;
-use Exan\Fenrir\Rest\Helpers\Channel\MessageBuilder;
-use Exan\Fenrir\Websocket\Events\MessageCreate;
+use Ragnarok\Fenrir\Bitwise\Bitwise;
+use Ragnarok\Fenrir\Constants\Events;
+use Ragnarok\Fenrir\Discord;
+use Ragnarok\Fenrir\Enums\Intent;
+use Ragnarok\Fenrir\Gateway\Events\MessageCreate;
+use Ragnarok\Fenrir\Rest\Helpers\Channel\MessageBuilder;
 
 require './vendor/autoload.php';
 
@@ -19,9 +19,9 @@ $discord = new Discord('TOKEN');
 
 $discord
     ->withGateway(Bitwise::from(
-        Intents::GUILD_MESSAGES,
-        Intents::DIRECT_MESSAGES,
-        Intents::MESSAGE_CONTENT,
+        Intent::GUILD_MESSAGES,
+        Intent::DIRECT_MESSAGES,
+        Intent::MESSAGE_CONTENT,
     ))
     ->withRest();
 
